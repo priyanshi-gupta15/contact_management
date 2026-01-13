@@ -1,0 +1,166 @@
+# Contacts Manager – CRUD Web Application
+
+A simple full-stack web application to manage contacts with Create, Read, Update, and Delete (CRUD) functionality.
+
+This project is built as part of a Web Developer assignment and demonstrates clean API design, validation, error handling, and persistent storage.
+
+---
+
+## 🚀 Features
+
+### Must-Have
+- Create a new contact (Name, Email, Phone)
+- View list of contacts
+- View contact details
+- Update existing contact
+- Delete contact
+- Email uniqueness validation
+- Email format and phone length validation
+- Clear error messages (e.g., "Email already exists")
+- Persistent storage using SQLite
+- Clean and simple UI (table + form)
+
+### Bonus (Optional / Implemented if applicable)
+- Search contacts by name or email
+- Sorting by name or email
+- Pagination
+- Authentication (JWT)
+- Unit / Integration tests
+- Docker support
+
+---
+
+## 🛠 Tech Stack
+
+### Backend
+- Node.js
+- Express.js
+- SQLite
+- express-validator
+
+### Frontend
+- React.js
+- HTML5 / CSS3
+- Axios
+
+### Testing (Optional)
+- Jest
+- Supertest
+
+---
+
+## 📁 Project Structure
+
+contacts-manager/
+│
+├── backend/
+│ ├── src/
+│ │ ├── controllers/
+│ │ ├── routes/
+│ │ ├── models/
+│ │ ├── db/
+│ │ ├── middleware/
+│ │ └── app.js
+│ └── package.json
+│
+├── frontend/
+│ ├── src/
+│ │ ├── components/
+│ │ ├── services/
+│ │ └── App.jsx
+│ └── package.json
+│
+├── README.md
+└── .gitignore
+
+
+---
+
+## 🔗 API Endpoints
+
+Base URL: `/api/contacts`
+
+| Method | Endpoint | Description |
+|------|---------|-------------|
+| POST | `/api/contacts` | Create a new contact |
+| GET | `/api/contacts` | Get all contacts |
+| GET | `/api/contacts/:id` | Get contact by ID |
+| PUT | `/api/contacts/:id` | Update contact |
+| PATCH | `/api/contacts/:id` | Partial update (optional) |
+| DELETE | `/api/contacts/:id` | Delete contact |
+
+---
+
+## 🗄 Database Schema (SQLite)
+
+```sql
+CREATE TABLE contacts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(200) NOT NULL UNIQUE,
+  phone VARCHAR(25) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+## Setup & Run Instructions
+
+1️⃣ Clone the Repository
+```bash 
+git clone <repository-url>
+cd contacts-manager ```
+
+2️⃣ Backend Setup
+```bash
+
+cd backend
+npm install
+npm start
+
+```
+
+
+Backend runs on:
+
+http://localhost:5000
+
+3️⃣ Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+
+Frontend runs on:
+
+http://localhost:3000
+
+🧪 Testing (Optional)
+```bash
+npm test
+```
+
+Includes basic tests for:
+
+Creating a contact
+
+Duplicate email validation
+
+Fetching contacts list
+
+⚠️ Error Handling
+
+Duplicate email returns:
+
+{ "error": "Email already exists" }
+
+
+Validation errors return clear messages for:
+
+Invalid email format
+
+Missing required fields
+
+Invalid phone length
