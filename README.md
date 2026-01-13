@@ -1,5 +1,8 @@
 # Contacts Manager – CRUD Web Application
 
+
+![alt text](image.png)
+
 A simple full-stack web application to manage contacts with Create, Read, Update, and Delete (CRUD) functionality.
 
 This project is built as part of a Web Developer assignment and demonstrates clean API design, validation, error handling, and persistent storage.
@@ -41,6 +44,7 @@ This project is built as part of a Web Developer assignment and demonstrates cle
 ### Frontend
 - React.js
 - HTML5 / CSS3
+- tailwind css
 - Axios
 
 ### Testing (Optional)
@@ -112,13 +116,11 @@ git clone <repository-url>
 cd contacts-manager ```
 
 2️⃣ Backend Setup
-```bash
 
 cd backend
+```bash
 npm install
-npm start
-
-```
+npm start ```
 
 
 Backend runs on:
@@ -129,8 +131,7 @@ http://localhost:5000
 ```bash
 cd frontend
 npm install
-npm run dev
-```
+npm run dev ```
 
 
 Frontend runs on:
@@ -141,6 +142,15 @@ http://localhost:3000
 ```bash
 npm test
 ```
+
+ Tailwind CSS Setup (Important)
+
+This project uses Tailwind CSS v3 for maximum stability and compatibility with Vite.
+
+Install Tailwind v3 with PostCSS:
+
+npm install -D tailwindcss@3 postcss autoprefixer
+npx tailwindcss init -p
 
 Includes basic tests for:
 
@@ -164,3 +174,11 @@ Invalid email format
 Missing required fields
 
 Invalid phone length
+
+
+
+
+5️⃣ Start Frontend Server
+npm run dev
+
+backend also with same 
