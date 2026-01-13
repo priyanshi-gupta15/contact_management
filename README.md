@@ -2,6 +2,9 @@
 
 
 ![alt text](image.png)
+![alt text](image-2.png)
+![alt text](image-1.png)
+![alt text](image-3.png)
 
 A simple full-stack web application to manage contacts with Create, Read, Update, and Delete (CRUD) functionality.
 
@@ -181,4 +184,4 @@ Invalid phone length
 5️⃣ Start Frontend Server
 npm run dev
 
-backend also with same 
+backend also with same comand

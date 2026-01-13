@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { createContact, updateContact } from "../services/api";
+import toast from "react-hot-toast";
 
 function ContactForm({ selectedContact, onSuccess, clearSelection }) {
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
+    name: selectedContact?.name || "",
+    email: selectedContact?.email || "",
+    phone: selectedContact?.phone || "",
   });
   const [error, setError] = useState("");
 
@@ -15,6 +16,7 @@ function ContactForm({ selectedContact, onSuccess, clearSelection }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
     if (!formData.name || !formData.email || !formData.phone) {
       setError("All fields are required");
@@ -34,31 +36,22 @@ function ContactForm({ selectedContact, onSuccess, clearSelection }) {
     try {
       if (selectedContact) {
         await updateContact(selectedContact.id, formData);
+        toast.success("Contact updated successfully");
       } else {
         await createContact(formData);
+        toast.success("Contact added successfully");
       }
 
-      setFormData({ name: "", email: "", phone: "" });
-      setError("");
       clearSelection();
       onSuccess();
     } catch {
-      setError("Email already exists or server error");
+      toast.error("Email already exists or server error");
     }
-  };
-
-  // Sync form ONLY when clicking Edit
-  const startEdit = (contact) => {
-    setFormData({
-      name: contact.name,
-      email: contact.email,
-      phone: contact.phone,
-    });
   };
 
   return (
     <form onSubmit={handleSubmit} className="mb-6">
-      <h2 className="text-lg font-semibold mb-2">
+      <h2 className="text-xl font-semibold mb-4">
         {selectedContact ? "Edit Contact" : "Add Contact"}
       </h2>
 
@@ -70,7 +63,7 @@ function ContactForm({ selectedContact, onSuccess, clearSelection }) {
           value={formData.name}
           onChange={handleChange}
           placeholder="Name"
-          className="border p-2 rounded"
+          className="border p-3 rounded-lg"
         />
 
         <input
@@ -78,7 +71,7 @@ function ContactForm({ selectedContact, onSuccess, clearSelection }) {
           value={formData.email}
           onChange={handleChange}
           placeholder="Email"
-          className="border p-2 rounded"
+          className="border p-3 rounded-lg"
         />
 
         <input
@@ -86,17 +79,27 @@ function ContactForm({ selectedContact, onSuccess, clearSelection }) {
           value={formData.phone}
           onChange={handleChange}
           placeholder="Phone"
-          className="border p-2 rounded"
+          className="border p-3 rounded-lg"
         />
       </div>
 
-      <button className="mt-4 bg-blue-600 text-white px-4 py-2 rounded">
-        {selectedContact ? "Update" : "Add"}
-      </button>
+      <div className="mt-4 flex gap-3">
+        <button className="bg-indigo-600 text-white px-5 py-2 rounded-lg">
+          {selectedContact ? "Update" : "Add"}
+        </button>
+
+        {selectedContact && (
+          <button
+            type="button"
+            onClick={clearSelection}
+            className="bg-gray-300 px-5 py-2 rounded-lg"
+          >
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 }
 
-
 export default ContactForm;
-
